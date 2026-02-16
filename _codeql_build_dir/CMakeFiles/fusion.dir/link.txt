@@ -1,0 +1,2 @@
+/usr/bin/ar qc libfusion.a CMakeFiles/fusion.dir/src/fusion/math/math.cpp.o CMakeFiles/fusion.dir/src/fusion/vector/vector3.cpp.o
+/usr/bin/ranlib libfusion.a
