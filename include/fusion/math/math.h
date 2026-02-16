@@ -12,9 +12,10 @@ public:
     /**
      * @brief Clamp a value between minimum and maximum
      * @param value The value to clamp
-     * @param min Minimum value
-     * @param max Maximum value
+     * @param min Minimum value (must be <= max)
+     * @param max Maximum value (must be >= min)
      * @return Clamped value
+     * @note If min > max, behavior is undefined
      */
     static float clamp(float value, float min, float max);
 

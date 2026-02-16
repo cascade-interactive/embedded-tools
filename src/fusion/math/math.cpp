@@ -4,6 +4,8 @@ namespace fusion {
 namespace math {
 
 float Math::clamp(float value, float min, float max) {
+    // Note: min > max is not checked for performance
+    // Caller must ensure min <= max
     if (value < min) return min;
     if (value > max) return max;
     return value;

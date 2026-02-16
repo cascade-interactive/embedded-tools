@@ -56,6 +56,8 @@ Vector3 Vector3::operator*(float scalar) const {
 }
 
 Vector3 Vector3::operator/(float scalar) const {
+    // Note: Division by zero not checked for performance
+    // Caller must ensure scalar is non-zero
     return Vector3(x / scalar, y / scalar, z / scalar);
 }
 
@@ -81,6 +83,8 @@ Vector3& Vector3::operator*=(float scalar) {
 }
 
 Vector3& Vector3::operator/=(float scalar) {
+    // Note: Division by zero not checked for performance
+    // Caller must ensure scalar is non-zero
     x /= scalar;
     y /= scalar;
     z /= scalar;

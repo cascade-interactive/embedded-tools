@@ -6,6 +6,10 @@ namespace vector {
 
 /**
  * @brief 3D vector class for embedded flight controller
+ * 
+ * @note Member variables are intentionally public for direct access
+ * and optimal performance in embedded systems. Users are responsible
+ * for maintaining valid state.
  */
 class Vector3 {
 public:
@@ -66,11 +70,28 @@ public:
     // Operators
     Vector3 operator+(const Vector3& other) const;
     Vector3 operator-(const Vector3& other) const;
+    /**
+     * @brief Multiply vector by scalar
+     * @param scalar Scalar value
+     * @return Scaled vector
+     */
     Vector3 operator*(float scalar) const;
+    /**
+     * @brief Divide vector by scalar
+     * @param scalar Scalar value (must be non-zero)
+     * @return Scaled vector
+     * @warning Does not check for division by zero
+     */
     Vector3 operator/(float scalar) const;
     Vector3& operator+=(const Vector3& other);
     Vector3& operator-=(const Vector3& other);
     Vector3& operator*=(float scalar);
+    /**
+     * @brief Divide and assign vector by scalar
+     * @param scalar Scalar value (must be non-zero)
+     * @return Reference to this vector
+     * @warning Does not check for division by zero
+     */
     Vector3& operator/=(float scalar);
 };
 
